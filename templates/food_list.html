@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Available Food</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #f1f8e9, #ffe0b2);
+      margin: 0;
+      padding: 30px;
+      animation: fadeIn 0.7s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: #33691e;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .flash-message {
+      color: green;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .donation-card {
+      background: #ffffff;
+      border-left: 5px solid #558b2f;
+      padding: 15px 20px;
+      margin: 10px auto;
+      width: 80%;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      animation: slideIn 0.4s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-15px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .donation-card b {
+      color: #e65100;
+    }
+
+    .donation-card a {
+      float: right;
+      background-color: #ef6c00;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .donation-card a:hover {
+      background-color: #d84315;
+    }
+
+    .nav-links {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .nav-links a {
+      color: #1b5e20;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    .nav-links a:hover {
+      color: #33691e;
+    }
+
+    .empty {
+      text-align: center;
+      font-style: italic;
+      color: #757575;
+    }
+  </style>
+</head>
+<body>
+  <h2>🍱 Available Donations</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <p class="flash-message">{{ message }}</p>
+    {% endfor %}
+  {% endwith %}
+
+  {% for d in donations %}
+    <div class="donation-card">
+      <b>{{ d[2] }}</b> ({{ d[3] }}) from {{ d[1] }} at {{ d[4] }}<br>
+      Expiry: {{ d[5] }}
+      <a href="/claim/{{ d[0] }}">Claim</a>
+    </div>
+  {% else %}
+    <p class="empty">No donations available.</p>
+  {% endfor %}
+
+  <div class="nav-links">
+    <a href="/claimed-list">📋 View Claimed List</a> |
+    <a href="/logout">🚪 Logout</a>
+  </div>
+</body>
+</html>

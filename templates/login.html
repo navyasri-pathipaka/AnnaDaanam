@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login - AnnaDaanam</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom right, #fff8e1, #ffe0b2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      animation: bgFade 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgFade {
+      from {
+        background: linear-gradient(to bottom right, #fff8e1, #ffe0b2);
+      }
+      to {
+        background: linear-gradient(to bottom right, #ffe082, #fff3e0);
+      }
+    }
+
+    .container {
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      width: 360px;
+      text-align: center;
+      animation: slideIn 1s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(-30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .logo {
+      font-size: 50px;
+      margin-bottom: 10px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h2 {
+      color: #d84315;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #ff7043;
+      outline: none;
+    }
+
+    button {
+      background-color: #ef6c00;
+      color: white;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e65100;
+    }
+
+    .message {
+      color: red;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    p {
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    a {
+      color: #d84315;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">🍲</div>
+    <h2>🍛 AnnaDaanam Login 🍱</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="message">⚠️ {{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+    <form method="post">
+      <input name="username" type="text" placeholder="👤 Enter username"><br>
+      <input type="password" name="password" placeholder="🔒 Enter password"><br>
+      <button type="submit">🍽️ Login</button>
+    </form>
+    <p>Don't have an account? <a href="/register">Register here 🍛</a></p>
+  </div>
+</body>
+</html>

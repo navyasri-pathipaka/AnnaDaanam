@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Donate Food</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #fffde7, #ffe0b2);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px 35px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 380px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #e65100;
+      margin-bottom: 25px;
+      animation: bounceIn 0.7s ease;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      60% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    form input,
+    form select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0 18px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      transition: 0.3s ease;
+    }
+
+    form input:focus,
+    form select:focus {
+      border-color: #ff9800;
+      box-shadow: 0 0 6px #ffcc80;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #ef6c00;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e65100;
+      transform: scale(1.03);
+    }
+
+    p {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    a {
+      color: #d84315;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      color: #ff7043;
+    }
+
+    .flash-message {
+      color: green;
+      text-align: center;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🍱 Post Food Donation</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="flash-message">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="post">
+      🍲 Food Item: <input name="food_item"><br>
+
+      🥗 Quantity: <input name="quantity"><br>
+
+      🗂 Category:
+      <select name="category">
+        <option value="Cooked">Cooked</option>
+        <option value="Fruits">Fruits</option>
+      </select><br>
+
+      📍 Location:
+      <input name="location"><br>
+
+      ⏰ Expiry Time:
+      <input type="datetime-local" name="expiry"><br>
+
+      <button type="submit">📦 Submit</button>
+    </form>
+
+    <p><a href="/logout">🚪 Logout</a></p>
+  </div>
+</body>
+</html>
